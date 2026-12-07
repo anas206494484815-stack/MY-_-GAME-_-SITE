@@ -1,0 +1,21 @@
+{
+  "name": "العب مع خوك",
+  "short_name": "العب مع خوك",
+  "description": "أفضل موقع ألعاب جماعية للأندرويد والكمبيوتر. العب مع أخيك أو صديقك.",
+  "start_url": "/MY_-_GAME_-_SITE/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
