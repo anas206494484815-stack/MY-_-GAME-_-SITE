@@ -24,80 +24,66 @@
         .back-btn { font-size: 1.5rem; color: #38bdf8; margin-left: 15px; cursor: pointer; }
         .logo { font-size: 1.3rem; font-weight: 800; color: #38bdf8; }
 
-        /* خانة البحث الكبيرة */
-        .search-section { padding: 30px 20px; text-align: center; }
+        /* خانة البحث */
+        .search-section { padding: 20px 20px 10px 20px; text-align: center; }
         .search-box {
-            display: flex;
-            max-width: 700px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid #38bdf8;
-            border-radius: 50px;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            display: flex; max-width: 700px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1); border: 2px solid #38bdf8;
+            border-radius: 50px; overflow: hidden; box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
         }
         .search-box input {
-            width: 85%;
-            padding: 18px 25px;
-            background: transparent;
-            border: none;
-            color: white;
-            font-size: 1.2rem;
-            outline: none;
+            width: 85%; padding: 18px 25px; background: transparent;
+            border: none; color: white; font-size: 1.2rem; outline: none;
         }
         .search-box button {
-            width: 15%;
-            background: #38bdf8;
-            color: #0f172a;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+            width: 15%; background: #38bdf8; color: #0f172a; border: none; font-size: 1.5rem; cursor: pointer;
+        }
+
+        /* أزرار التصنيفات */
+        .categories {
+            display: flex; justify-content: center; gap: 10px; padding: 15px 20px; flex-wrap: wrap;
+        }
+        .cat-btn {
+            background: rgba(30, 41, 59, 0.6); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .cat-btn:hover, .cat-btn.active {
+            background: #38bdf8; color: #0f172a; border-color: #38bdf8;
         }
 
         /* قائمة الألعاب */
         .games-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px 50px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 25px; 
+            max-width: 900px; margin: 10px auto 50px auto; padding: 0 20px;
+            display: flex; flex-direction: column; gap: 25px;
         }
-
         .game-card {
-            background: rgba(30, 41, 59, 0.6);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: 0.3s;
-            display: block;
+            background: rgba(30, 41, 59, 0.6); border-radius: 20px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; display: block;
         }
         .game-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
         }
-
-        /* الصور الكبيرة بالعرض */
         .game-card img {
-            width: 100%;
-            height: 300px; 
-            object-fit: cover; 
-            border-bottom: 2px solid #38bdf8;
+            width: 100%; height: 300px; object-fit: cover; border-bottom: 2px solid #38bdf8;
         }
-
         .game-title {
-            padding: 20px;
-            text-align: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: white;
+            padding: 20px; text-align: center; font-size: 1.8rem; font-weight: bold; color: white;
             text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
         }
+
+        /* زر العودة للأعلى */
+        #backToTop {
+            display: none; position: fixed; bottom: 30px; left: 30px;
+            background: #38bdf8; color: #0f172a; border: none; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.5rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); transition: 0.3s; z-index: 1000;
+        }
+        #backToTop:hover { background: #00e5ff; transform: scale(1.1); }
 
         @media (max-width: 600px) {
             .game-card img { height: 200px; }
             .game-title { font-size: 1.4rem; }
+            #backToTop { bottom: 20px; left: 20px; width: 40px; height: 40px; font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -108,7 +94,7 @@
         <div class="logo">ألعاب الأندرويد 📱</div>
     </header>
 
-    <!-- خانة البحث -->
+    <!-- البحث -->
     <div class="search-section">
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="ابحث عن لعبة أندرويد...">
@@ -116,70 +102,106 @@
         </div>
     </div>
 
-    <!-- قائمة الألعاب -->
-    <div class="games-container">
+    <!-- التصنيفات (جديد) -->
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterGames('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterGames('horror', this)">رعب</button>
+        <button class="cat-btn" onclick="filterGames('cars', this)">سيارات</button>
+        <button class="cat-btn" onclick="filterGames('survival', this)">بقاء</button>
+        <button class="cat-btn" onclick="filterGames('simulation', this)">محاكاة</button>
+    </div>
 
-        <!-- 1. الحجة -->
-        <a href="al-hajja.html" class="game-card">
+    <!-- قائمة الألعاب -->
+    <div class="games-container" id="gamesContainer">
+
+        <!-- 1. الحجة (رعب) -->
+        <a href="al-hajja.html" class="game-card" data-category="horror">
             <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=1000&auto=format&fit=crop" alt="الحجة">
             <div class="game-title">الحجة - رعب أونلاين</div>
         </a>
 
-        <!-- 2. Truckers of Europe 3 -->
-        <a href="truckers-europe.html" class="game-card">
+        <!-- 2. Truckers of Europe 3 (محاكاة) -->
+        <a href="truckers-europe.html" class="game-card" data-category="simulation">
             <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=1000&auto=format&fit=crop" alt="Truckers of Europe 3">
             <div class="game-title">Truckers of Europe 3</div>
         </a>
 
-        <!-- 3. Truck Simulator : Ultimate -->
-        <a href="truck-simulator.html" class="game-card">
+        <!-- 3. Truck Simulator : Ultimate (محاكاة) -->
+        <a href="truck-simulator.html" class="game-card" data-category="simulation">
             <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1000&auto=format&fit=crop" alt="Truck Simulator">
             <div class="game-title">Truck Simulator : Ultimate</div>
         </a>
 
-        <!-- 4. Bus Simulator : Ultimate -->
-        <a href="bus-simulator.html" class="game-card">
+        <!-- 4. Bus Simulator : Ultimate (محاكاة) -->
+        <a href="bus-simulator.html" class="game-card" data-category="simulation">
             <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1000&auto=format&fit=crop" alt="Bus Simulator">
             <div class="game-title">Bus Simulator : Ultimate</div>
         </a>
 
-        <!-- 5. أكسيد: جزيرة البقاء -->
-        <a href="oxide-island.html" class="game-card">
+        <!-- 5. أكسيد: جزيرة البقاء (بقاء) -->
+        <a href="oxide-island.html" class="game-card" data-category="survival">
             <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=1000&auto=format&fit=crop" alt="أكسيد">
             <div class="game-title">أكسيد: جزيرة البقاء</div>
         </a>
 
-        <!-- 6. Cursed house -->
-        <a href="cursed-house.html" class="game-card">
+        <!-- 6. Cursed house (رعب) -->
+        <a href="cursed-house.html" class="game-card" data-category="horror">
             <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=1000&auto=format&fit=crop" alt="Cursed House">
             <div class="game-title">Cursed house Multiplayer</div>
         </a>
 
-        <!-- 7. Car Parking -->
-        <a href="car-parking.html" class="game-card">
+        <!-- 7. Car Parking (سيارات) -->
+        <a href="car-parking.html" class="game-card" data-category="cars">
             <img src="https://images.unsplash.com/photo-1503376713246-7c9c0b82b5b7?q=80&w=1000&auto=format&fit=crop" alt="Car Parking">
             <div class="game-title">Car Parking Multiplayer</div>
         </a>
 
     </div>
 
-    <!-- كود تفعيل البحث -->
+    <!-- زر العودة للأعلى (جديد) -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆</button>
+
+    <!-- كود الجافاسكريبت -->
     <script>
+        // 1. كود البحث
         const searchInput = document.getElementById('searchInput');
         const gameCards = document.querySelectorAll('.game-card');
 
         searchInput.addEventListener('input', function(e) {
             let searchTerm = e.target.value.toLowerCase().trim();
-            
             gameCards.forEach(function(card) {
                 let title = card.querySelector('.game-title').innerText.toLowerCase();
-                if (title.includes(searchTerm)) {
+                if (title.includes(searchTerm)) { card.style.display = 'block'; } 
+                else { card.style.display = 'none'; }
+            });
+        });
+
+        // 2. كود التصنيفات
+        function filterGames(category, btn) {
+            // إزالة التفعيل من كل الأزرار
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            // تفعيل الزر المضغوط
+            btn.classList.add('active');
+            
+            // إخفاء وإظهار الألعاب
+            gameCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
                     card.style.display = 'block';
                 } else {
                     card.style.display = 'none';
                 }
             });
-        });
+        }
+
+        // 3. كود زر العودة للأعلى
+        const backToTopBtn = document.getElementById('backToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        };
     </script>
 
 </body>
