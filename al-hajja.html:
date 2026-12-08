@@ -6,79 +6,67 @@
     <title>الحجة | التفاصيل وطريقة اللعب</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        /* المتغيرات */
-        :root { --bg: #0f172a; --text: #fff; --card: rgba(30,41,59,0.6); --primary: #38bdf8; --primary-hover: #00e5ff; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        :root { --bg: #0f172a; --text: #fff; --card: rgba(30,41,59,0.6); --primary: #38bdf8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, sans-serif; }
         body { background-color: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 50px; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; }
 
-        /* الشريط العلوي */
         header { background: rgba(30,41,59,0.95); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
         .back-btn { color: var(--primary); font-size: 1rem; background: rgba(56,189,248,0.1); padding: 8px 15px; border-radius: 20px; cursor: pointer; }
         .header-title { font-size: 1.1rem; font-weight: bold; }
 
-        /* شريط التنبيه */
         .alert-bar { background: rgba(225, 29, 72, 0.2); border: 1px solid #e11d48; color: #fda4af; text-align: center; padding: 10px; font-size: 0.9rem; margin: 15px 20px; border-radius: 10px; }
-
         .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
 
-        /* معرض الصور (Screenshot Gallery) */
         .gallery-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; scrollbar-width: none; }
         .gallery-container::-webkit-scrollbar { display: none; }
-        .gallery-img { width: 250px; height: 140px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+        .gallery-img { width: 250px; height: 140px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; background: #1e293b; }
 
-        /* الصورة الرئيسية */
-        .main-image { width: 100%; height: 350px; object-fit: cover; object-position: top; border-radius: 20px; border: 2px solid var(--primary); box-shadow: 0 10px 30px rgba(56,189,248,0.3); margin-bottom: 20px; }
-        
+        .main-image { width: 100%; height: 350px; object-fit: cover; object-position: top; border-radius: 20px; border: 2px solid var(--primary); box-shadow: 0 10px 30px rgba(56,189,248,0.3); margin-bottom: 20px; background: #1e293b; display: block; }
         .game-title { font-size: 2.2rem; color: var(--primary); text-align: center; margin-bottom: 10px; }
 
-        /* تقييم النجوم */
         .rating-container { display: flex; justify-content: center; align-items: center; gap: 5px; margin-bottom: 20px; color: #fbbf24; font-size: 1.2rem; font-weight: bold; }
         .rating-text { color: #94a3b8; font-size: 1rem; margin-right: 5px; }
 
-        /* شبكة المعلومات */
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: var(--card); padding: 20px; border-radius: 15px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
         .info-item { text-align: center; }
         .info-label { color: #94a3b8; font-size: 0.9rem; margin-bottom: 5px; }
         .info-value { font-size: 1.1rem; font-weight: bold; }
 
-        /* مؤشر التوافق */
-        .compatibility { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #4ade80; padding: 10px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; font-weight: bold; }
+        .compatibility { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #4ade80; padding: 10px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; font-weight: bold; text-align: center; }
+        .compatibility.warn { background: rgba(251, 191, 36, 0.1); border-color: #fbbf24; color: #fcd34d; }
 
-        /* أزرار التفاعل */
-        .action-row { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .action-row { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
         .action-btn { background: rgba(56,189,248,0.1); border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 30px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: bold; transition: 0.3s; }
         .action-btn:hover { background: var(--primary); color: var(--bg); }
+        .action-btn.liked { color: #e11d48; border-color: #e11d48; background: rgba(225,29,72,0.1); }
 
-        /* أقسام النصوص */
         .content-box { background: var(--card); padding: 25px; border-radius: 15px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1); }
         .content-box h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; border-bottom: 2px solid rgba(56,189,248,0.3); padding-bottom: 10px; display: inline-block; }
         .content-box p, .content-box li { line-height: 1.8; color: #cbd5e1; font-size: 1.05rem; margin-bottom: 10px; }
         .content-box ol { padding-right: 20px; }
         .content-box ol li { margin-bottom: 15px; }
+        .content-box ul { list-style-type: disc; padding-right: 20px; }
 
-        /* زر التحميل مع التوهج */
         .download-wrapper { text-align: center; margin: 30px 0; }
-        .download-btn { 
-            display: inline-block; background: linear-gradient(45deg, #00e5ff, #00c4db); color: #0f172a; 
-            padding: 18px 40px; border-radius: 50px; font-size: 1.4rem; font-weight: bold; 
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); animation: pulse 2s infinite; transition: 0.3s;
-        }
-        .download-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 229, 255, 0.9); }
-        @keyframes pulse { 0% { box-shadow: 0 0 15px rgba(0,229,255,0.5); } 50% { box-shadow: 0 0 30px rgba(0,229,255,0.9); } 100% { box-shadow: 0 0 15px rgba(0,229,255,0.5); } }
+        .download-btn { display: inline-block; background: linear-gradient(45deg, #00e5ff, #00c4db); color: #0f172a; padding: 18px 40px; border-radius: 50px; font-size: 1.4rem; font-weight: bold; box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); animation: pulse 2s infinite; transition: transform 0.3s; }
+        .download-btn:hover { transform: scale(1.05); }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 15px rgba(0,229,255,0.5); } 50% { box-shadow: 0 0 30px rgba(0,229,255,0.9); } }
 
-        /* الألعاب المشابهة */
         .related-games { margin-top: 40px; }
         .related-title { font-size: 1.3rem; color: var(--primary); margin-bottom: 15px; }
         .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .related-card { background: var(--card); border-radius: 10px; overflow: hidden; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
         .related-card:hover { border-color: var(--primary); transform: translateY(-3px); }
-        .related-card img { width: 100%; height: 80px; object-fit: cover; }
+        .related-card img { width: 100%; height: 80px; object-fit: cover; display: block; background: #1e293b; }
         .related-card span { display: block; padding: 10px; font-size: 0.8rem; font-weight: bold; }
 
-        /* زر الواتساب العائم */
         .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000; transition: 0.3s; }
         .whatsapp-float:hover { transform: scale(1.1); }
+
+        #toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #fff; border: 1px solid var(--primary); padding: 10px 20px; border-radius: 30px; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 2000; font-size: 0.95rem; text-align: center; max-width: 90%; }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         @media (max-width: 600px) {
             .main-image { height: 220px; }
@@ -90,33 +78,32 @@
 <body>
 
     <header>
-        <div class="back-btn" onclick="window.location.href='android-games.html'">⬅ رجوع</div>
+        <a class="back-btn" id="backBtn" href="android-games.html">⬅ رجوع</a>
         <div class="header-title">تفاصيل اللعبة</div>
     </header>
 
-    <!-- شريط التنبيه -->
     <div class="alert-bar">🎮 هذه اللعبة تدعم اللعب الجماعي (أونلاين مع الأخ/الصديق)</div>
 
     <div class="container">
-        
-        <!-- معرض الصور (تم وضع الصورتين هنا) -->
+
         <div class="gallery-container">
-            <img src="https://i.postimg.cc/Kj69kJhc/Screenshot-2026-12-07-20-15-50-30-b5a5c5cb02ca09c784c5d88160e2ec24.jpg" alt="صورة 1" class="gallery-img">
-            <img src="https://i.postimg.cc/KvQkY4PP/images-(2).jpg" alt="صورة 2" class="gallery-img">
+            <img src="https://i.postimg.cc/KvQkY4PP/images-%282%29.jpg" alt="لقطة من لعبة الحجة 1" class="gallery-img">
+            <img src="https://i.postimg.cc/T1Jyg3Zp/unnamed.webp" alt="لقطة من لعبة الحجة 2" class="gallery-img">
+            <img src="https://i.postimg.cc/3xVwyGdj/unnamed-%281%29.webp" alt="لقطة من لعبة الحجة 3" class="gallery-img">
+            <img src="https://i.postimg.cc/GtXy6pzx/images-%287%29.jpg" alt="لقطة من لعبة الحجة 4" class="gallery-img">
+            <img src="https://i.postimg.cc/cLgn503j/images-%288%29.jpg" alt="لقطة من لعبة الحجة 5" class="gallery-img">
+            <img src="https://i.postimg.cc/m269wttv/images-%289%29.jpg" alt="لقطة من لعبة الحجة 6" class="gallery-img">
         </div>
 
-        <!-- الصورة الرئيسية (وضعت لقطة الشاشة كصورة رئيسية) -->
         <img src="https://i.postimg.cc/Kj69kJhc/Screenshot-2026-12-07-20-15-50-30-b5a5c5cb02ca09c784c5d88160e2ec24.jpg" alt="الحجة" class="main-image">
 
         <h1 class="game-title">الحجة (Al-Hajja)</h1>
 
-        <!-- تقييم النجوم -->
         <div class="rating-container">
             <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span style="color: #475569;">⭐</span>
             <span class="rating-text">(4.5 من 5)</span>
         </div>
 
-        <!-- المعلومات -->
         <div class="info-grid">
             <div class="info-item"><div class="info-label">حجم اللعبة</div><div class="info-value">486 MB</div></div>
             <div class="info-item"><div class="info-label">المطور</div><div class="info-value">Jordan Studio</div></div>
@@ -124,18 +111,13 @@
             <div class="info-item"><div class="info-label">اللغة</div><div class="info-value">عربي بالكامل</div></div>
         </div>
 
-        <!-- مؤشر التوافق -->
-        <div class="compatibility">
-            ✅ متوافق مع جهازك (يتطلب أندرويد 8.0 فما فوق)
-        </div>
+        <div class="compatibility" id="compat">✅ تتطلب أندرويد 8.0 فما فوق</div>
 
-        <!-- أزرار التفاعل (نسخ الرابط / إضافة للمفضلة) -->
         <div class="action-row">
-            <button class="action-btn" onclick="copyLink()">🔗 نسخ رابط اللعبة</button>
-            <button class="action-btn" onclick="toggleLike(this)">❤️ إضافة للمفضلة</button>
+            <button class="action-btn" type="button" id="copyBtn">🔗 نسخ رابط اللعبة</button>
+            <button class="action-btn" type="button" id="likeBtn">🤍 إضافة للمفضلة</button>
         </div>
 
-        <!-- طريقة اللعب -->
         <div class="content-box">
             <h3>🎮 طريقة اللعب مع أخيك (أونلاين)</h3>
             <p>تحتاج اللعبة إلى <strong>اتصال بالإنترنت</strong> لكلا الطرفين. اتبع الخطوات التالية:</p>
@@ -149,38 +131,35 @@
             </ol>
         </div>
 
-        <!-- قصة اللعبة -->
         <div class="content-box">
             <h3>📖 قصة اللعبة ومميزاتها</h3>
             <p><b>الحجة</b> هي لعبة رعب عربية تلعب فيها دور طفل يستيقظ في منتصف الليل ليجد جدته... لكنها ليست جدته الحقيقية. كائن غامض يتحدث بصوتها ويطاردك في المنزل. عليك أن تجد أختك وتهربا قبل أن يمسك بك.</p>
-            <ul style="list-style-type: disc; padding-right: 20px;">
+            <ul>
                 <li><b>ذكاء اصطناعي مرعب:</b> "الحجة" تسمع صوتك، تفتح الأبواب، وتكشف أماكن اختبائك.</li>
                 <li><b>أداء صوتي عربي كامل:</b> مع دعم لست لغات أخرى.</li>
                 <li><b>ألغاز وأسرار:</b> ابحث في المنزل عن أقراص مدمجة، أكواد سرية، وأشياء تساعدك على الهروب.</li>
             </ul>
         </div>
 
-        <!-- زر التحميل مع التوهج -->
         <div class="download-wrapper">
-            <a href="https://play.google.com/store/apps/details?id=com.jordanstudio.alhajjah" target="_blank" class="download-btn">
+            <a href="https://play.google.com/store/apps/details?id=com.jordanstudio.alhajjah" target="_blank" rel="noopener" class="download-btn">
                 ⬇️ تحميل من Google Play
             </a>
         </div>
 
-        <!-- الألعاب المشابهة -->
         <div class="related-games">
             <div class="related-title">🎮 ألعاب مشابهة قد تعجبك:</div>
             <div class="related-grid">
                 <a href="cursed-house.html" class="related-card">
-                    <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=500" alt="لعبة">
+                    <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=500" alt="Cursed House">
                     <span>Cursed House</span>
                 </a>
                 <a href="oxide-island.html" class="related-card">
-                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=500" alt="لعبة">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=500" alt="أكسيد">
                     <span>أكسيد</span>
                 </a>
                 <a href="car-parking.html" class="related-card">
-                    <img src="https://images.unsplash.com/photo-1503376713246-7c9c0b82b5b7?q=80&w=500" alt="لعبة">
+                    <img src="https://images.unsplash.com/photo-1503376713246-7c9c0b82b5b7?q=80&w=500" alt="Car Parking">
                     <span>Car Parking</span>
                 </a>
             </div>
@@ -188,30 +167,88 @@
 
     </div>
 
-    <!-- زر الواتساب العائم -->
-    <a href="https://wa.me/213551138508" target="_blank" class="whatsapp-float">💬</a>
+    <a href="https://wa.me/213551138508" target="_blank" rel="noopener" class="whatsapp-float">💬</a>
+    <div id="toast"></div>
 
     <script>
-        // 1. نسخ رابط اللعبة
-        function copyLink() {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                alert('تم نسخ رابط اللعبة بنجاح! شاركه مع أصدقائك.');
-            });
+    (function () {
+        var GAME_ID = 'al-hajja'; // نفس المعرّف المستعمل في صفحة القائمة
+
+        // تخزين آمن
+        function load(key, fb) { try { var v = JSON.parse(localStorage.getItem(key)); return v === null ? fb : v; } catch (e) { return fb; } }
+        function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+        // رسالة صغيرة بدل alert
+        var toastEl = document.getElementById('toast'), toastTimer;
+        function toast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
         }
 
-        // 2. المفضلة (قلب)
-        function toggleLike(btn) {
-            btn.classList.toggle('liked');
-            if (btn.classList.contains('liked')) {
-                btn.innerHTML = '❤️ تمت الإضافة';
-                btn.style.color = '#e11d48';
-                btn.style.borderColor = '#e11d48';
-            } else {
-                btn.innerHTML = '❤️ إضافة للمفضلة';
-                btn.style.color = 'var(--primary)';
-                btn.style.borderColor = 'var(--primary)';
-            }
+        // صور بديلة إذا ما اشتغلت
+        var fallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><rect width="800" height="400" fill="#1e293b"/><text x="400" y="230" font-size="90" text-anchor="middle">🎮</text></svg>');
+        document.querySelectorAll('img').forEach(function (img) {
+            function useFallback() { img.onerror = null; img.src = fallback; }
+            img.onerror = useFallback;
+            if (img.complete && img.naturalWidth === 0) useFallback();
+        });
+
+        // نسخ الرابط (يشتغل حتى بدون https)
+        function fallbackCopy(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            return ok;
         }
+        document.getElementById('copyBtn').addEventListener('click', function () {
+            var url = window.location.href;
+            function done(ok) { toast(ok ? 'تم نسخ رابط اللعبة! شاركه مع أصدقائك 👍' : 'ما قدرنا ننسخ، انسخ الرابط من شريط العنوان'); }
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+            } else {
+                done(fallbackCopy(url));
+            }
+        });
+
+        // المفضلة (متزامنة مع صفحة القائمة)
+        var likeBtn = document.getElementById('likeBtn');
+        var favs = load('favs', []);
+        function paintLike() {
+            var on = favs.indexOf(GAME_ID) !== -1;
+            likeBtn.classList.toggle('liked', on);
+            likeBtn.textContent = on ? '❤️ تمت الإضافة' : '🤍 إضافة للمفضلة';
+        }
+        likeBtn.addEventListener('click', function () {
+            var i = favs.indexOf(GAME_ID);
+            if (i === -1) favs.push(GAME_ID); else favs.splice(i, 1);
+            save('favs', favs);
+            paintLike();
+        });
+        paintLike();
+
+        // التوافق: نتحقق فعلاً من الجهاز بدل ما نكتب "متوافق" دايماً
+        var compat = document.getElementById('compat');
+        var ua = navigator.userAgent || '';
+        var m = ua.match(/Android\s+(\d+)/i);
+        if (m) {
+            if (parseInt(m[1], 10) >= 8) {
+                compat.textContent = '✅ متوافق مع جهازك (أندرويد ' + m[1] + ')';
+            } else {
+                compat.classList.add('warn');
+                compat.textContent = '⚠️ جهازك (أندرويد ' + m[1] + ') قديم، اللعبة تتطلب 8.0 فما فوق';
+            }
+        } else if (/iPhone|iPad|iPod/i.test(ua)) {
+            compat.classList.add('warn');
+            compat.textContent = '⚠️ هذه اللعبة لأجهزة أندرويد فقط';
+        }
+    })();
     </script>
 
 </body>
