@@ -99,15 +99,14 @@
 
     <div class="container">
         
-        <!-- معرض الصور (الصور الحقيقية التي أرسلتها) -->
+        <!-- معرض الصور (تم وضع الصورتين هنا) -->
         <div class="gallery-container">
-            <img src="https://i.postimg.cc/T1Jyg3Zp/unnamed.webp" alt="صورة 1" class="gallery-img">
+            <img src="https://i.postimg.cc/Kj69kJhc/Screenshot-2026-12-07-20-15-50-30-b5a5c5cb02ca09c784c5d88160e2ec24.jpg" alt="صورة 1" class="gallery-img">
             <img src="https://i.postimg.cc/KvQkY4PP/images-(2).jpg" alt="صورة 2" class="gallery-img">
-            <img src="https://i.postimg.cc/3xVwyGdj/unnamed-(1).webp" alt="صورة 3" class="gallery-img">
         </div>
 
-        <!-- الصورة الرئيسية (التي في المنتصف) -->
-        <img src="https://i.postimg.cc/KvQkY4PP/images-(2).jpg" alt="الحجة" class="main-image">
+        <!-- الصورة الرئيسية (وضعت لقطة الشاشة كصورة رئيسية) -->
+        <img src="https://i.postimg.cc/Kj69kJhc/Screenshot-2026-12-07-20-15-50-30-b5a5c5cb02ca09c784c5d88160e2ec24.jpg" alt="الحجة" class="main-image">
 
         <h1 class="game-title">الحجة (Al-Hajja)</h1>
 
